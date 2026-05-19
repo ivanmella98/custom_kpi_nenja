@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Menú Raíz -->
+    <menuitem id="menu_alter_vision_root"
+              name="AlterVision"
+              web_icon="dinegma_altervision_kpi,static/description/icon.png"
+              groups="dinegma_altervision_kpi.group_alter_vision_exclusive"
+              sequence="10"/>
+
+    <!-- Categoría: Operación / Tráfico -->
+    <menuitem id="menu_alter_vision_operation"
+              name="Tráfico y Tiendas"
+              parent="menu_alter_vision_root"
+              sequence="10"/>
+
+    <menuitem id="menu_alter_vision_establishment"
+              name="Establecimientos"
+              parent="menu_alter_vision_operation"
+              action="action_alter_vision_establishment"
+              sequence="10"/>
+
+    <menuitem id="menu_alter_vision_traffic"
+              name="Histórico de Tráfico"
+              parent="menu_alter_vision_operation"
+              action="action_alter_vision_traffic"
+              sequence="20"/>
+
+    <!-- Categoría: Gestión de Metas -->
+    <menuitem id="menu_alter_vision_targets"
+              name="Gestión de Metas"
+              parent="menu_alter_vision_root"
+              sequence="20"/>
+
+    <menuitem id="menu_alter_vision_sales_target"
+              name="Metas de Ventas"
+              parent="menu_alter_vision_targets"
+              action="action_alter_vision_sales_target"
+              sequence="10"/>
+
+    <menuitem id="menu_alter_vision_fidelization_target"
+              name="Metas de Fidelización"
+              parent="menu_alter_vision_targets"
+              action="action_alter_vision_fidelization_target"
+              sequence="20"/>
+
+    <!-- Categoría: Analítica (KPIs) -->
+    <menuitem id="menu_alter_vision_analytics"
+              name="Analítica"
+              parent="menu_alter_vision_root"
+              sequence="30"/>
+
+    <menuitem id="menu_alter_vision_kpi"
+              name="Centro de KPIs"
+              parent="menu_alter_vision_analytics"
+              action="action_alter_vision_kpi"
+              sequence="10"/>
+
+    <!-- Categoría: Configuración -->
+    <menuitem id="menu_alter_vision_config_parent"
+              name="Configuración"
+              parent="menu_alter_vision_root"
+              sequence="100"/>
+
+    <menuitem id="menu_alter_vision_config"
+              name="API AlterVision"
+              parent="menu_alter_vision_config_parent"
+              action="action_alter_vision_config"
+              sequence="10"/>
+
+</odoo>

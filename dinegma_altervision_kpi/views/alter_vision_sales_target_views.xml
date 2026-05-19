@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ─── Vista formulario Meta Ventas ─── -->
+    <record id="view_alter_vision_sales_target_form" model="ir.ui.view">
+        <field name="name">alter.vision.sales.target.form</field>
+        <field name="model">alter.vision.sales.target</field>
+        <field name="arch" type="xml">
+            <form string="Meta de Ventas">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="display_name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Período y Tienda">
+                            <field name="establishment_id"/>
+                            <field name="period_type"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                        <group string="Metas Globales de Tienda">
+                            <field name="target_sales"/>
+                            <field name="target_atv"/>
+                            <field name="target_conversion"/>
+                            <field name="target_upt"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Distribución por Vendedor" name="sellers">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="user_id"/>
+                                    <field name="percentage" sum="Total %"/>
+                                    <field name="calculated_sales" sum="Total Ventas Asignadas"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ─── Vista lista Meta Ventas ─── -->
+    <record id="view_alter_vision_sales_target_list" model="ir.ui.view">
+        <field name="name">alter.vision.sales.target.list</field>
+        <field name="model">alter.vision.sales.target</field>
+        <field name="arch" type="xml">
+            <list string="Metas de Ventas">
+                <field name="establishment_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="target_sales" sum="Total Metas"/>
+                <field name="target_conversion" avg="Conversión objetivo"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ─── Acción Meta Ventas ─── -->
+    <record id="action_alter_vision_sales_target" model="ir.actions.act_window">
+        <field name="name">Metas de Ventas</field>
+        <field name="res_model">alter.vision.sales.target</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Cargá las metas de ventas por tienda
+            </p>
+            <p>
+                Podés definir metas de ventas, ticket promedio, conversión y UPT,
+                y distribuirlas porcentualmente entre tus vendedores.
+            </p>
+        </field>
+    </record>
+
+</odoo>

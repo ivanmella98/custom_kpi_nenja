@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ─── Vista lista de tráfico ─── -->
+    <record id="view_alter_vision_traffic_list" model="ir.ui.view">
+        <field name="name">alter.vision.traffic.list</field>
+        <field name="model">alter.vision.traffic</field>
+        <field name="arch" type="xml">
+            <list string="Tráfico horario AlterVision"
+                  decoration-info="is_adjusted == True">
+                <field name="traffic_date"/>
+                <field name="establishment_id"/>
+                <field name="store_alias_id" optional="show"/>
+                <field name="traffic_hour"/>
+                <field name="count" sum="Total visitantes"/>
+                <field name="event_type"/>
+                <field name="is_adjusted" widget="boolean"/>
+                <field name="source_endpoint" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ─── Vista gráfico de tráfico ─── -->
+    <record id="view_alter_vision_traffic_graph" model="ir.ui.view">
+        <field name="name">alter.vision.traffic.graph</field>
+        <field name="model">alter.vision.traffic</field>
+        <field name="arch" type="xml">
+            <graph string="Tráfico por hora" type="bar" stacked="0">
+                <field name="traffic_date" type="row"/>
+                <field name="traffic_hour" type="col"/>
+                <field name="count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- ─── Vista pivot de tráfico ─── -->
+    <record id="view_alter_vision_traffic_pivot" model="ir.ui.view">
+        <field name="name">alter.vision.traffic.pivot</field>
+        <field name="model">alter.vision.traffic</field>
+        <field name="arch" type="xml">
+            <pivot string="Tráfico horario" display_quantity="True">
+                <field name="traffic_date" type="row" interval="day"/>
+                <field name="establishment_id" type="col"/>
+                <field name="count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- ─── Filtros de tráfico ─── -->
+    <record id="view_alter_vision_traffic_search" model="ir.ui.view">
+        <field name="name">alter.vision.traffic.search</field>
+        <field name="model">alter.vision.traffic</field>
+        <field name="arch" type="xml">
+            <search string="Buscar tráfico">
+                <field name="establishment_id"/>
+                <field name="store_alias_id"/>
+                <field name="traffic_date"/>
+                <filter string="Hoy" name="today"
+                        domain="[('traffic_date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Esta semana" name="this_week"
+                        domain="[('traffic_date', '&gt;=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Este mes" name="this_month"
+                        domain="[('traffic_date', '&gt;=', context_today().strftime('%Y-%m-01'))]"/>
+                <separator/>
+                <filter string="Dato ajustado" name="adjusted"
+                        domain="[('is_adjusted', '=', True)]"/>
+                <filter string="Dato crudo" name="raw"
+                        domain="[('is_adjusted', '=', False)]"/>
+                <separator/>
+                <filter string="Evento Entrada (1)" name="event_1"
+                        domain="[('event_type', '=', '1')]"/>
+                <filter string="Evento Salida (2)" name="event_2"
+                        domain="[('event_type', '=', '2')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Establecimiento" name="group_establishment"
+                            context="{'group_by': 'establishment_id'}"/>
+                    <filter string="Fecha" name="group_date"
+                            context="{'group_by': 'traffic_date:day'}"/>
+                    <filter string="Hora" name="group_hour"
+                            context="{'group_by': 'traffic_hour'}"/>
+                    <filter string="Tipo de evento" name="group_event"
+                            context="{'group_by': 'event_type'}"/>
+                    <filter string="Ajustado/Crudo" name="group_adjusted"
+                            context="{'group_by': 'is_adjusted'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ─── Vista formulario de tráfico ─── -->
+    <record id="view_alter_vision_traffic_form" model="ir.ui.view">
+        <field name="name">alter.vision.traffic.form</field>
+        <field name="model">alter.vision.traffic</field>
+        <field name="arch" type="xml">
+            <form string="Tráfico horario AlterVision">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="display_name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Datos de Operación">
+                            <field name="establishment_id"/>
+                            <field name="store_alias_id"/>
+                            <field name="traffic_date"/>
+                            <field name="traffic_hour"/>
+                            <field name="count"/>
+                        </group>
+                        <group string="Metadatos">
+                            <field name="event_type"/>
+                            <field name="is_adjusted" widget="boolean_toggle"/>
+                            <field name="source_endpoint"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="JSON Original" name="raw_json">
+                            <field name="raw_json_response" widget="text" style="font-family: monospace; white-space: pre;"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ─── Acción de tráfico ─── -->
+    <record id="action_alter_vision_traffic" model="ir.actions.act_window">
+        <field name="name">Tráfico horario</field>
+        <field name="res_model">alter.vision.traffic</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_alter_vision_traffic_search"/>
+        <field name="context">{'search_default_adjusted': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No hay datos de tráfico sincronizados
+            </p>
+            <p>
+                Los datos se sincronizan automáticamente cada 2 horas desde AlterVision.
+            </p>
+        </field>
+    </record>
+
+</odoo>

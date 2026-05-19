@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ─── Vista formulario de KPI Centralizado ─── -->
+    <record id="view_alter_vision_kpi_form" model="ir.ui.view">
+        <field name="name">alter.vision.kpi.form</field>
+        <field name="model">alter.vision.kpi</field>
+        <field name="arch" type="xml">
+            <form string="KPI Centralizado">
+                <header>
+                    <button name="action_recalculate_metrics" type="object"
+                            string="Recalcular Métricas" class="btn-primary"
+                            invisible="is_locked"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Bloqueado" bg_color="bg-danger" invisible="not is_locked"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="display_name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Dimensiones">
+                            <field name="establishment_id"/>
+                            <field name="seller_id"/>
+                        </group>
+                        <group string="Período">
+                            <field name="period_type"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="is_locked" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Cumplimiento y Metas" name="compliance">
+                            <group>
+                                <group string="Ventas">
+                                    <field name="real_sales_amount" widget="monetary"/>
+                                    <field name="target_sales" widget="monetary"/>
+                                    <field name="sales_compliance_pct" widget="percentage"/>
+                                </group>
+                                <group string="Fidelización">
+                                    <field name="real_fidelized"/>
+                                    <field name="target_fidelization"/>
+                                    <field name="fidelization_rate" widget="percentage"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Indicadores de Operación" name="metrics">
+                            <group>
+                                <group string="Eficiencia">
+                                    <field name="conversion_rate" widget="percentage"/>
+                                    <field name="axf_upt"/>
+                                </group>
+                                <group string="Rentabilidad">
+                                    <field name="margin_amount" widget="monetary"/>
+                                    <field name="margin_pct" widget="percentage"/>
+                                </group>
+                            </group>
+                            <group string="Datos de Soporte">
+                                <group>
+                                    <field name="real_visitors"/>
+                                    <field name="real_transactions"/>
+                                </group>
+                                <group>
+                                    <field name="real_units"/>
+                                    <field name="real_cost" widget="monetary"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ─── Vista lista de KPIs Centralizados ─── -->
+    <record id="view_alter_vision_kpi_list" model="ir.ui.view">
+        <field name="name">alter.vision.kpi.list</field>
+        <field name="model">alter.vision.kpi</field>
+        <field name="arch" type="xml">
+            <list string="Dashboard de KPIs Centralizados">
+                <field name="establishment_id"/>
+                <field name="seller_id" optional="show"/>
+                <field name="date_from"/>
+                <field name="real_sales_amount" sum="Total Ventas" widget="monetary"/>
+                <field name="sales_compliance_pct" widget="percentage" avg="Cumplimiento Promedio"/>
+                <field name="conversion_rate" widget="percentage" avg="Conversión Promedio"/>
+                <field name="axf_upt" avg="AxF Promedio"/>
+                <field name="fidelization_rate" widget="percentage" optional="hide"/>
+                <field name="margin_pct" widget="percentage" optional="show"/>
+                <field name="is_locked" optional="hide" widget="boolean"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ─── Vista pivot para Dashboard Ninja ─── -->
+    <record id="view_alter_vision_kpi_pivot" model="ir.ui.view">
+        <field name="name">alter.vision.kpi.pivot</field>
+        <field name="model">alter.vision.kpi</field>
+        <field name="arch" type="xml">
+            <pivot string="Análisis de KPIs Centralizados">
+                <field name="establishment_id" type="row"/>
+                <field name="date_from" type="col" interval="month"/>
+                <field name="real_sales_amount" type="measure"/>
+                <field name="sales_compliance_pct" type="measure"/>
+                <field name="conversion_rate" type="measure"/>
+                <field name="axf_upt" type="measure"/>
+                <field name="margin_pct" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- ─── Vista de Búsqueda y Filtros de KPIs ─── -->
+    <record id="view_alter_vision_kpi_search" model="ir.ui.view">
+        <field name="name">alter.vision.kpi.search</field>
+        <field name="model">alter.vision.kpi</field>
+        <field name="arch" type="xml">
+            <search string="Buscar KPIs">
+                <field name="establishment_id"/>
+                <field name="seller_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                
+                <group expand="0" string="Agrupar por">
+                    <filter string="Establecimiento / Tienda" name="group_establishment" context="{'group_by': 'establishment_id'}"/>
+                    <filter string="Vendedor" name="group_seller" context="{'group_by': 'seller_id'}"/>
+                    <filter string="Tipo de Período" name="group_period_type" context="{'group_by': 'period_type'}"/>
+                    <filter string="Mes (Fecha desde)" name="group_month" context="{'group_by': 'date_from:month'}"/>
+                    <filter string="Estado de Bloqueo" name="group_locked" context="{'group_by': 'is_locked'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ─── Acción KPIs ─── -->
+    <record id="action_alter_vision_kpi" model="ir.actions.act_window">
+        <field name="name">Centro de KPIs (Dashboard Source)</field>
+        <field name="res_model">alter.vision.kpi</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="search_view_id" ref="view_alter_vision_kpi_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Modelo centralizado de indicadores
+            </p>
+            <p>
+                Este modelo precalcula los datos cruzando AlterVision, Ventas de Odoo y Metas.
+                Es la fuente de verdad para los tableros analíticos.
+            </p>
+        </field>
+    </record>
+
+</odoo>

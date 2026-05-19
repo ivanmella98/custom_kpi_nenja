@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ─── Categoría de módulo ─── -->
+        <record id="module_alter_vision_category" model="ir.module.category">
+            <field name="name">AlterVision</field>
+            <field name="description">Integración con la plataforma de conteo de personas AlterVision.</field>
+            <field name="sequence">100</field>
+        </record>
+
+        <!-- ─── Grupo Único de Acceso ─── -->
+        <record id="group_alter_vision_access" model="res.groups">
+            <field name="name">Acceso a AlterVision</field>
+            <field name="category_id" ref="module_alter_vision_category"/>
+            <field name="comment">Único grupo del módulo. Da acceso completo a configuración, KPIs y tablero.</field>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+    </data>
+</odoo>

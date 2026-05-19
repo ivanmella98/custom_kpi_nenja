@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ─── Cron 1: Sincronización de establecimientos (diario) ─── -->
+        <record id="cron_sync_establishments" model="ir.cron">
+            <field name="name">AlterVision: Sincronizar Establecimientos</field>
+            <field name="model_id" ref="model_alter_vision_config"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_sync_establishments()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active">True</field>
+            <field name="priority">10</field>
+            <field name="user_id" ref="base.user_root"/>
+        </record>
+
+        <!-- ─── Cron 2: Sincronización de tráfico horario (cada 2 horas) ─── -->
+        <record id="cron_sync_traffic" model="ir.cron">
+            <field name="name">AlterVision: Sincronizar Tráfico Horario</field>
+            <field name="model_id" ref="model_alter_vision_config"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_sync_traffic()</field>
+            <field name="interval_number">2</field>
+            <field name="interval_type">hours</field>
+            <field name="active">True</field>
+            <field name="priority">20</field>
+            <field name="user_id" ref="base.user_root"/>
+        </record>
+
+        <!-- ─── Cron 3: Reconciliación con tráfico ajustado (diario, madrugada) ─── -->
+        <record id="cron_sync_adjusted_traffic" model="ir.cron">
+            <field name="name">AlterVision: Reconciliar Tráfico Ajustado</field>
+            <field name="model_id" ref="model_alter_vision_config"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_sync_adjusted_traffic()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active">True</field>
+            <field name="priority">15</field>
+            <field name="user_id" ref="base.user_root"/>
+        </record>
+
+        <!-- ─── Cron 4: Recálculo de KPIs centralizados (diario) ─── -->
+        <record id="cron_recalculate_kpis" model="ir.cron">
+            <field name="name">AlterVision: Recalcular KPIs Centralizados</field>
+            <field name="model_id" ref="model_alter_vision_kpi"/>
+            <field name="state">code</field>
+            <field name="code">model.action_recalculate_metrics()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active">True</field>
+            <field name="priority">30</field>
+            <field name="user_id" ref="base.user_root"/>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ─── Vista formulario Meta Fidelización ─── -->
+    <record id="view_alter_vision_fidelization_target_form" model="ir.ui.view">
+        <field name="name">alter.vision.fidelization.target.form</field>
+        <field name="model">alter.vision.fidelization.target</field>
+        <field name="arch" type="xml">
+            <form string="Meta de Fidelización">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="display_name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Período y Tienda">
+                            <field name="establishment_id"/>
+                            <field name="period_type"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                        <group string="Meta">
+                            <field name="target_fidelization"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Distribución por Vendedor" name="distribution">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="user_id"/>
+                                    <field name="percentage" sum="Total %"/>
+                                    <field name="calculated_fidelization" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ─── Vista lista Meta Fidelización ─── -->
+    <record id="view_alter_vision_fidelization_target_list" model="ir.ui.view">
+        <field name="name">alter.vision.fidelization.target.list</field>
+        <field name="model">alter.vision.fidelization.target</field>
+        <field name="arch" type="xml">
+            <list string="Metas de Fidelización">
+                <field name="establishment_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="target_fidelization" sum="Total Meta Fidelización"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ─── Acción Meta Fidelización ─── -->
+    <record id="action_alter_vision_fidelization_target" model="ir.actions.act_window">
+        <field name="name">Metas de Fidelización</field>
+        <field name="res_model">alter.vision.fidelization.target</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Cargá las metas de captación de clientes fidelizados
+            </p>
+        </field>
+    </record>
+
+</odoo>
